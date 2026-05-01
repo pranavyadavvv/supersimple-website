@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Animated Website</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;
+  overflow-x:hidden;
+  transition:0.4s;
+}
+
+/* Dark Mode */
+body.dark{
+  background:#111;
+  color:#eee;
+}
+
+/* Preloader */
+#preloader{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.loader{
+  border:5px solid #fff;
+  border-top:5px solid transparent;
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* Navbar */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 40px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+
+nav a{
+  color:#fff;
+  margin:0 10px;
+  text-decoration:none;
+}
+
+nav a:hover{
+  color:#ffdd57;
+}
+
+/* Sections */
+section{
+  padding:100px 10%;
+  min-height:100vh;
+}
+
+/* Hero */
+.hero{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:3rem;
+  animation:fadeIn 2s ease;
+}
+
+.hero button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  background:#ffdd57;
+  color:#000;
+  border-radius:25px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.1);
+}
+
+/* Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+
+.gallery img{
+  width:100%;
+  border-radius:15px;
+  transition:0.4s;
+}
+
+.gallery img:hover{
+  transform:scale(1.1);
+}
+
+/* Contact */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+input,textarea{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+}
+
+button.submit{
+  background:#ffdd57;
+  color:#000;
+  border:none;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* Fade Animation */
+.fade{
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Toggle */
+.toggle{
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="preloader">
+  <div class="loader"></div>
+</div>
+
+<nav>
+  <div>MySite</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <i class="fas fa-moon toggle" onclick="toggleMode()"></i>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <h1>Welcome to Future Web</h1>
+  <p>Modern UI with Smooth Animations</p>
+  <button onclick="scrollToSection('about')">Explore</button>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="cards">
+    <div class="card fade">Fast Performance</div>
+    <div class="card fade">Modern Design</div>
+    <div class="card fade">Responsive Layout</div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <div class="cards">
+    <div class="card fade"><i class="fas fa-bolt"></i> Speed</div>
+    <div class="card fade"><i class="fas fa-lock"></i> Security</div>
+    <div class="card fade"><i class="fas fa-mobile"></i> Mobile Friendly</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://picsum.photos/300?1">
+    <img src="https://picsum.photos/300?2">
+    <img src="https://picsum.photos/300?3">
+    <img src="https://picsum.photos/300?4">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <textarea id="message" placeholder="Message"></textarea>
+    <button class="submit">Send</button>
+  </form>
+</section>
+
+<script>
+
+// Preloader
+window.onload = () => {
+  document.getElementById("preloader").style.display="none";
+};
+
+// Smooth Scroll
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Dark Mode
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+// Scroll Animations
+const faders = document.querySelectorAll(".fade");
+
+window.addEventListener("scroll", ()=>{
+  faders.forEach(el=>{
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      el.classList.add("show");
+    }
+  });
+});
+
+// Form Validation
+function validateForm(){
+  let name=document.getElementById("name").value;
+  let email=document.getElementById("email").value;
+  let message=document.getElementById("message").value;
+
+  if(name=="" || email=="" || message==""){
+    alert("Please fill all fields");
+    return false;
+  }
+
+  alert("Message Sent!");
+  return true;
+}
+
+</script>
+
+</body>
+</html>
+
+
